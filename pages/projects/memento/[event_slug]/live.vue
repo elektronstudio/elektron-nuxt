@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Urgency } from "~~/types";
+import MementoButton1 from "~/components/MementoButton1.vue";
 
 const route = useRoute();
 const slug = route.params.event_slug as string;
@@ -103,7 +104,7 @@ onMounted(() => {
         <Videostream :url="live" />
       </DraggableHoc>
       <DraggableHoc v-bind="draggables.controls">
-        <MementoButtons :initial-controls="event.controls" />
+        <MementoButton1 />
       </DraggableHoc>
       <DraggableHoc v-bind="draggables.chat">
         <Chat :channel="slug" />

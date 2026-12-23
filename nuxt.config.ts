@@ -103,7 +103,14 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     strapiUrl: "",
-    public: { wsUrl: "", fientaUrl: "", fientaToken: "" },
+    public: {
+      wsUrl: "",
+      fientaUrl: "",
+      fientaToken: "",
+      mementoWsUrl:
+        process.env.NUXT_PUBLIC_MEMENTO_WS_URL ||
+        (process.env.NODE_ENV === "development" ? "ws://localhost:8090/ws" : "wss://data.elektron.art/ws"),
+    },
   },
   app: {
     // head: {
